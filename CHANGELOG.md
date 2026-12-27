@@ -1,5 +1,11 @@
 # Changelog of EventHub::Processor2
 
+# 1.29.3 / 2026-12-27
+
+* Test against Ruby 4.1 (added to CI matrix and supported versions).
+* Verified with eventhub-components 0.6.0 / logstash-logger 2.0. The dependency constraint (`~> 0.4`) is unchanged, so older components versions keep working.
+* Development: `docker/reset` (and `rake init`) now works with docker or podman.
+
 # 1.29.2 / 2026-08-31
 
 * Docs pages: version number in the footer is now bold, matching the processor name.

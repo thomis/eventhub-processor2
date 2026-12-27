@@ -1,5 +1,23 @@
-# stopping, deleting an rebuilding rabbitmq docker container
-docker compose stop
-docker rm eventhub.rabbitmq
-docker rmi $(docker images 'eventhub.rabbitmq' -q)
-docker compose up -d
+#!/bin/sh
+# Stop, delete and rebuild the rabbitmq container.
+# Works with docker or podman; override with CONTAINER_ENGINE=podman ./reset
+set -e
+
+if [ -n "$CONTAINER_ENGINE" ]; then
+  ENGINE="$CONTAINER_ENGINE"
+elif command -v docker >/dev/null 2>&1; then
+  ENGINE=docker
+elif command -v podman >/dev/null 2>&1; then
+  ENGINE=podman
+else
+  echo "Neither docker nor podman found" >&2
+  exit 1
+fi
+
+NAME=eventhub.rabbitmq
+cd "$(dirname "$0")"
+
+$ENGINE rm -f "$NAME" >/dev/null 2>&1 || true
+$ENGINE rmi "$NAME" >/dev/null 2>&1 || true
+$ENGINE build -t "$NAME" .
+$ENGINE run -d --name "$NAME" -p 5672:5672 -p 15672:15672 -p 15674:15674 "$NAME"

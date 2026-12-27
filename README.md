@@ -19,6 +19,7 @@ Processor2 is using Bunny http://rubybunny.info a feature complete RabbitMQ Clie
 
 Currently supported and tested ruby versions are:
 
+- 4.1 (EOL 2030-03-31)
 - 4.0 (EOL 2029-03-31)
 - 3.4 (EOL 2028-03-31)
 - 3.3 (EOL 2027-03-31)

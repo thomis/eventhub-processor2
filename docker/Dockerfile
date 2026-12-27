@@ -1,4 +1,4 @@
-FROM rabbitmq:management-alpine
+FROM docker.io/library/rabbitmq:management-alpine
 
 LABEL maintainer="thomas.steiner@ikey.ch"
 

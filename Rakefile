@@ -15,7 +15,7 @@ namespace :test do
   end
 end
 
-desc "Initialize or reset rabbitmq docker container (run before rspec)"
+desc "Initialize or reset rabbitmq container with docker or podman (run before rspec)"
 task :init do
   sh "cd docker && ./reset"
   puts "You may need to give rabbitmq container a bit time to startup properly..."
